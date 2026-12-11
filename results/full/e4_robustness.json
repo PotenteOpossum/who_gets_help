@@ -1,0 +1,62 @@
+{
+  "baseline_params": {
+    "n_nodes": 1000,
+    "network_model": "ba",
+    "attachment_m": 5,
+    "triad_prob": 1.0,
+    "label_mode": "balanced",
+    "degree_ses_rho": 0.0,
+    "mixing_family": "empirical",
+    "theta": 1.0,
+    "shock_gradient": 0.0,
+    "shock_level": 1.3044916590857294,
+    "need_target": null,
+    "capacity_gradient": 1.0,
+    "capacity_level": 1.0,
+    "shed_sample": "age_25_44",
+    "shock_coef": null,
+    "capacity_coef": null,
+    "willingness": 0.02478668209529273,
+    "give_target": null,
+    "lend_cooldown": 0,
+    "ask_k": 0,
+    "processing": "sequential",
+    "warmup": 120,
+    "iterations": 120
+  },
+  "sim_seed_offset": 10000000,
+  "n_networks": 30,
+  "thetas": {
+    "random": 0.0,
+    "national": 1.0,
+    "low_ec": 3.82
+  },
+  "variants": {
+    "Baseline": {},
+    "Erdos-Renyi (no hubs)": {
+      "network_model": "er"
+    },
+    "Holme-Kim (clustered)": {
+      "network_model": "holme_kim"
+    },
+    "Richer people have more friends": {
+      "label_mode": "correlated",
+      "degree_ses_rho": 0.23704114364567272
+    },
+    "N = 4000": {
+      "n_nodes": 4000
+    },
+    "Mean degree 20": {
+      "attachment_m": 10
+    },
+    "Simultaneous requests": {
+      "processing": "simultaneous"
+    },
+    "Ask 3 friends": {
+      "ask_k": 3
+    },
+    "Lenders pause 1 month": {
+      "lend_cooldown": 1
+    }
+  }
+}

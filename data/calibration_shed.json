@@ -1,0 +1,423 @@
+{
+  "source": "Federal Reserve SHED 2024 public-use data (shed_capacity.py)",
+  "capacity_definition": "would pay a $400 emergency expense exclusively with cash or its equivalent (EF3_a or EF3_c and no other method)",
+  "need_definition": "did not pay all bills in full last month (EF5C == No)",
+  "curve_form": "logit p(q) = b0 + b1 z + b2 z^2, z = income percentile / 100 (weighted logistic fit)",
+  "baseline_sample": "age_25_44",
+  "samples": {
+    "age_25_44": {
+      "ages": [
+        25,
+        44
+      ],
+      "capacity_coef": [
+        -1.6689086289896893,
+        3.254641079763718,
+        0.9506080566462594
+      ],
+      "need_coef": [
+        -0.03707476860130008,
+        -3.0669675975236665,
+        -0.42220975002356925
+      ],
+      "fit_max_abs_error_brackets": {
+        "capacity": 0.07865252934334543,
+        "need": 0.07650342802992594
+      },
+      "brackets": [
+        {
+          "bracket": 1,
+          "label": "Less than $5,000",
+          "n": 268,
+          "percentile": 3.4616819996488717,
+          "n_capacity": 268,
+          "capacity": 0.1508000336613111,
+          "n_need": 268,
+          "need": 0.4485775620960436,
+          "capacity_fit": 0.17435028990144302,
+          "need_fit": 0.4641244116418453
+        },
+        {
+          "bracket": 2,
+          "label": "$5,000 to $9,999",
+          "n": 99,
+          "percentile": 8.232067228660227,
+          "n_capacity": 99,
+          "capacity": 0.2552440959728486,
+          "n_need": 99,
+          "need": 0.4343455769771312,
+          "capacity_fit": 0.19868357730398056,
+          "need_fit": 0.42741376871284137
+        },
+        {
+          "bracket": 3,
+          "label": "$10,000 to $14,999",
+          "n": 130,
+          "percentile": 11.224942722371042,
+          "n_capacity": 130,
+          "capacity": 0.14202833865019357,
+          "n_need": 130,
+          "need": 0.3938202776886547,
+          "capacity_fit": 0.2155822131837793,
+          "need_fit": 0.4045216101367968
+        },
+        {
+          "bracket": 4,
+          "label": "$15,000 to $19,999",
+          "n": 109,
+          "percentile": 14.480510709264705,
+          "n_capacity": 109,
+          "capacity": 0.23409512897649026,
+          "n_need": 109,
+          "need": 0.4563874659947276,
+          "capacity_fit": 0.2354683101876715,
+          "need_fit": 0.3798840379648017
+        },
+        {
+          "bracket": 5,
+          "label": "$20,000 to $24,999",
+          "n": 109,
+          "percentile": 17.486128527627013,
+          "n_capacity": 109,
+          "capacity": 0.311544015796764,
+          "n_need": 109,
+          "need": 0.3815469709195211,
+          "capacity_fit": 0.25526396589977285,
+          "need_fit": 0.3574892289648406
+        },
+        {
+          "bracket": 6,
+          "label": "$25,000 to $29,999",
+          "n": 103,
+          "percentile": 20.297977102839994,
+          "n_capacity": 103,
+          "capacity": 0.3537091614105909,
+          "n_need": 103,
+          "need": 0.32471602264189736,
+          "capacity_fit": 0.27505663206724545,
+          "need_fit": 0.33693063631068604
+        },
+        {
+          "bracket": 7,
+          "label": "$30,000 to $34,999",
+          "n": 124,
+          "percentile": 23.465680855055908,
+          "n_capacity": 124,
+          "capacity": 0.30365775442022536,
+          "n_need": 124,
+          "need": 0.33179147959883726,
+          "capacity_fit": 0.2988372680611329,
+          "need_fit": 0.31431814513237316
+        },
+        {
+          "bracket": 8,
+          "label": "$35,000 to $39,999",
+          "n": 143,
+          "percentile": 27.164490730615693,
+          "n_capacity": 143,
+          "capacity": 0.3547195671560501,
+          "n_need": 143,
+          "need": 0.2350734075089328,
+          "capacity_fit": 0.3285709229684193,
+          "need_fit": 0.28877188617824384
+        },
+        {
+          "bracket": 9,
+          "label": "$40,000 to $49,999",
+          "n": 216,
+          "percentile": 31.906361666700633,
+          "n_capacity": 216,
+          "capacity": 0.34401362264106816,
+          "n_need": 216,
+          "need": 0.2547624203171869,
+          "capacity_fit": 0.3696548807542372,
+          "need_fit": 0.25757437825096047
+        },
+        {
+          "bracket": 10,
+          "label": "$50,000 to $59,999",
+          "n": 272,
+          "percentile": 38.36621875160221,
+          "n_capacity": 272,
+          "capacity": 0.4183201297780857,
+          "n_need": 272,
+          "need": 0.22731545209708154,
+          "capacity_fit": 0.4303803344048751,
+          "need_fit": 0.21824857782955984
+        },
+        {
+          "bracket": 11,
+          "label": "$60,000 to $74,999",
+          "n": 339,
+          "percentile": 46.33910750811492,
+          "n_capacity": 339,
+          "capacity": 0.5369530509496581,
+          "n_need": 339,
+          "need": 0.1568527361055109,
+          "capacity_fit": 0.5108453718444556,
+          "need_fit": 0.17523915413339816
+        },
+        {
+          "bracket": 12,
+          "label": "$75,000 to $99,999",
+          "n": 418,
+          "percentile": 55.87241581223557,
+          "n_capacity": 418,
+          "capacity": 0.5884832809316201,
+          "n_need": 418,
+          "need": 0.13606437438168476,
+          "capacity_fit": 0.6097572242623969,
+          "need_fit": 0.1321058793834794
+        },
+        {
+          "bracket": 13,
+          "label": "$100,000 to $149,999",
+          "n": 640,
+          "percentile": 69.09605167521012,
+          "n_capacity": 640,
+          "capacity": 0.7330271202168889,
+          "n_need": 640,
+          "need": 0.08623061623210031,
+          "capacity_fit": 0.7376452204191617,
+          "need_fit": 0.08644759251418632
+        },
+        {
+          "bracket": 14,
+          "label": "$150,000 to $199,999",
+          "n": 413,
+          "percentile": 82.82425343503552,
+          "n_capacity": 413,
+          "capacity": 0.8431906878758856,
+          "n_need": 413,
+          "need": 0.06939374208688628,
+          "capacity_fit": 0.8427491542219607,
+          "need_fit": 0.05381440109556923
+        },
+        {
+          "bracket": 15,
+          "label": "$200,000 or more",
+          "n": 431,
+          "percentile": 94.25797881552539,
+          "n_capacity": 431,
+          "capacity": 0.9099670312901329,
+          "n_need": 431,
+          "need": 0.025648585902777823,
+          "capacity_fit": 0.9040818198183732,
+          "need_fit": 0.035466653109763976
+        }
+      ],
+      "share": {
+        "capacity": 0.5482213707131344,
+        "need": 0.19415578546321244
+      },
+      "n_respondents": 3814
+    },
+    "all_adults": {
+      "ages": [
+        18,
+        200
+      ],
+      "capacity_coef": [
+        -1.1608985907326466,
+        3.6079943816776723,
+        0.025627244695725845
+      ],
+      "need_coef": [
+        -0.4215419923913544,
+        -3.2470925894341485,
+        0.34577489937486655
+      ],
+      "fit_max_abs_error_brackets": {
+        "capacity": 0.09490559014323652,
+        "need": 0.03972760030197445
+      },
+      "brackets": [
+        {
+          "bracket": 1,
+          "label": "Less than $5,000",
+          "n": 639,
+          "percentile": 3.1289747958092002,
+          "n_capacity": 639,
+          "capacity": 0.2557275149071416,
+          "n_need": 639,
+          "need": 0.39139741707023185,
+          "capacity_fit": 0.2596131338321716,
+          "need_fit": 0.37219675890792764
+        },
+        {
+          "bracket": 2,
+          "label": "$5,000 to $9,999",
+          "n": 313,
+          "percentile": 7.757587101952708,
+          "n_capacity": 313,
+          "capacity": 0.38790703980908986,
+          "n_need": 313,
+          "need": 0.31366851068445595,
+          "capacity_fit": 0.29300144966585334,
+          "need_fit": 0.33819301895843984
+        },
+        {
+          "bracket": 3,
+          "label": "$10,000 to $14,999",
+          "n": 421,
+          "percentile": 11.063114568336687,
+          "n_capacity": 421,
+          "capacity": 0.2738195314088653,
+          "n_need": 421,
+          "need": 0.2829773775281359,
+          "capacity_fit": 0.31833622973084097,
+          "need_fit": 0.3150661731662302
+        },
+        {
+          "bracket": 4,
+          "label": "$15,000 to $19,999",
+          "n": 331,
+          "percentile": 14.258426648449568,
+          "n_capacity": 331,
+          "capacity": 0.28757725925420763,
+          "n_need": 331,
+          "need": 0.32661540879610346,
+          "capacity_fit": 0.34390630634075636,
+          "need_fit": 0.29369681141710025
+        },
+        {
+          "bracket": 5,
+          "label": "$20,000 to $24,999",
+          "n": 410,
+          "percentile": 17.270688686119083,
+          "n_capacity": 410,
+          "capacity": 0.3548161483342914,
+          "n_need": 410,
+          "need": 0.27372515194632124,
+          "capacity_fit": 0.3688837059765824,
+          "need_fit": 0.2744773424538199
+        },
+        {
+          "bracket": 6,
+          "label": "$25,000 to $29,999",
+          "n": 393,
+          "percentile": 20.475657153227004,
+          "n_capacity": 393,
+          "capacity": 0.40876789159080773,
+          "n_need": 393,
+          "need": 0.27090962601964563,
+          "capacity_fit": 0.39626226748011956,
+          "need_fit": 0.25504024546345194
+        },
+        {
+          "bracket": 7,
+          "label": "$30,000 to $34,999",
+          "n": 432,
+          "percentile": 23.8895199689447,
+          "n_capacity": 432,
+          "capacity": 0.43545192246211556,
+          "n_need": 432,
+          "need": 0.24566207186853942,
+          "capacity_fit": 0.4261678908640235,
+          "need_fit": 0.23549783545121272
+        },
+        {
+          "bracket": 8,
+          "label": "$35,000 to $39,999",
+          "n": 449,
+          "percentile": 27.55913002870637,
+          "n_capacity": 449,
+          "capacity": 0.4375856045790899,
+          "n_need": 449,
+          "need": 0.17609971044354844,
+          "capacity_fit": 0.4589376092122266,
+          "need_fit": 0.2158273107455229
+        },
+        {
+          "bracket": 9,
+          "label": "$40,000 to $49,999",
+          "n": 726,
+          "percentile": 32.2110091644623,
+          "n_capacity": 726,
+          "capacity": 0.5094659849720027,
+          "n_need": 726,
+          "need": 0.19377485866994387,
+          "capacity_fit": 0.5009829394084944,
+          "need_fit": 0.1928514631907586
+        },
+        {
+          "bracket": 10,
+          "label": "$50,000 to $59,999",
+          "n": 871,
+          "percentile": 38.4401461631728,
+          "n_capacity": 871,
+          "capacity": 0.5636888687672025,
+          "n_need": 871,
+          "need": 0.17218236122486455,
+          "capacity_fit": 0.5572001180972646,
+          "need_fit": 0.1653930848913984
+        },
+        {
+          "bracket": 11,
+          "label": "$60,000 to $74,999",
+          "n": 1070,
+          "percentile": 46.040029357693825,
+          "n_capacity": 1070,
+          "capacity": 0.6398819273537393,
+          "n_need": 1070,
+          "need": 0.11439363865397183,
+          "capacity_fit": 0.623787412341272,
+          "need_fit": 0.13667197434475853
+        },
+        {
+          "bracket": 12,
+          "label": "$75,000 to $99,999",
+          "n": 1429,
+          "percentile": 55.564204574956634,
+          "n_capacity": 1429,
+          "capacity": 0.6859519969242057,
+          "n_need": 1429,
+          "need": 0.119421990755709,
+          "capacity_fit": 0.700937657613937,
+          "need_fit": 0.1072629023366926
+        },
+        {
+          "bracket": 13,
+          "label": "$100,000 to $149,999",
+          "n": 2086,
+          "percentile": 69.06488524348883,
+          "n_capacity": 2086,
+          "capacity": 0.7954154373134108,
+          "n_need": 2086,
+          "need": 0.07994696558717777,
+          "capacity_fit": 0.793012844396209,
+          "need_fit": 0.07591361030603011
+        },
+        {
+          "bracket": 14,
+          "label": "$150,000 to $199,999",
+          "n": 1330,
+          "percentile": 82.82686095271212,
+          "n_capacity": 1330,
+          "capacity": 0.8651336684059266,
+          "n_need": 1330,
+          "need": 0.05924685633460014,
+          "capacity_fit": 0.863547334224859,
+          "need_fit": 0.05346426256167419
+        },
+        {
+          "bracket": 15,
+          "label": "$200,000 or more",
+          "n": 1395,
+          "percentile": 94.21379083832258,
+          "n_capacity": 1395,
+          "capacity": 0.9042037129640986,
+          "n_need": 1395,
+          "need": 0.03266837711300507,
+          "capacity_fit": 0.9056017446793463,
+          "need_fit": 0.040162396122443635
+        }
+      ],
+      "share": {
+        "capacity": 0.6273650319733973,
+        "need": 0.15458677121586098
+      },
+      "n_respondents": 12295
+    }
+  }
+}

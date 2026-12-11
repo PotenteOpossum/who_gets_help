@@ -1,0 +1,86 @@
+{
+  "baseline_params": {
+    "n_nodes": 1000,
+    "network_model": "ba",
+    "attachment_m": 5,
+    "triad_prob": 1.0,
+    "label_mode": "balanced",
+    "degree_ses_rho": 0.0,
+    "mixing_family": "empirical",
+    "theta": 1.0,
+    "shock_gradient": 0.0,
+    "shock_level": 1.3044916590857294,
+    "need_target": null,
+    "capacity_gradient": 1.0,
+    "capacity_level": 1.0,
+    "shed_sample": "age_25_44",
+    "shock_coef": null,
+    "capacity_coef": null,
+    "willingness": 0.02478668209529273,
+    "give_target": null,
+    "lend_cooldown": 0,
+    "ask_k": 0,
+    "processing": "sequential",
+    "warmup": 120,
+    "iterations": 120
+  },
+  "sim_seed_offset": 10000000,
+  "n_networks": 20,
+  "levels": 9,
+  "factors": {
+    "theta": [
+      0.0,
+      6.0,
+      false,
+      1.0
+    ],
+    "need_target": [
+      0.14561683909740933,
+      0.24269473182901555,
+      false,
+      0.19415578546321244
+    ],
+    "shock_gradient": [
+      -1.0,
+      1.0,
+      false,
+      0.0
+    ],
+    "capacity_level": [
+      0.75,
+      1.25,
+      false,
+      1.0
+    ],
+    "capacity_gradient": [
+      0.0,
+      2.0,
+      false,
+      1.0
+    ],
+    "give_target": [
+      0.07,
+      0.21,
+      false,
+      0.13679462451140562
+    ],
+    "attachment_m": [
+      2,
+      10,
+      true,
+      5
+    ],
+    "degree_ratio": [
+      1.0,
+      2.5,
+      false,
+      1.0
+    ],
+    "lend_cooldown": [
+      0,
+      3,
+      true,
+      0
+    ]
+  }
+}

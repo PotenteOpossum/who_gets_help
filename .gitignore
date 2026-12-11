@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.DS_Store
+data/shed/
+data/scf2025/
+results/quick/
+output/
+results/calibration_cache.json

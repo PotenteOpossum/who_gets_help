@@ -1,0 +1,105 @@
+{
+  "baseline_params": {
+    "n_nodes": 1000,
+    "network_model": "ba",
+    "attachment_m": 5,
+    "triad_prob": 1.0,
+    "label_mode": "balanced",
+    "degree_ses_rho": 0.0,
+    "mixing_family": "empirical",
+    "theta": 1.0,
+    "shock_gradient": 0.0,
+    "shock_level": 1.3044916590857294,
+    "need_target": null,
+    "capacity_gradient": 1.0,
+    "capacity_level": 1.0,
+    "shed_sample": "age_25_44",
+    "shock_coef": null,
+    "capacity_coef": null,
+    "willingness": 0.02478668209529273,
+    "give_target": null,
+    "lend_cooldown": 0,
+    "ask_k": 0,
+    "processing": "sequential",
+    "warmup": 120,
+    "iterations": 120
+  },
+  "sim_seed_offset": 10000000,
+  "calibration": {
+    "willingness": 0.02478668209529273,
+    "shock_level": 1.3044916590857294,
+    "shock_mean": 0.2536690619981706,
+    "target_give": 0.13679462451140562,
+    "simulated_give": 0.13635,
+    "target_need": 0.19415578546321244,
+    "simulated_need": 0.19399208333333334,
+    "error": 0.0004446245114056169,
+    "history": [
+      {
+        "shock_level": 1.325862607043341,
+        "willingness": 0.026199736580855663,
+        "need": 0.19516458333333334,
+        "give": 0.142735
+      },
+      {
+        "shock_level": 1.3044916590857294,
+        "willingness": 0.02478668209529273,
+        "need": 0.19399208333333334,
+        "give": 0.13635
+      }
+    ],
+    "feasible": true
+  },
+  "target_need": 0.19415578546321244,
+  "target_give": 0.13679462451140562,
+  "history": [
+    {
+      "shock_level": 1.325862607043341,
+      "willingness": 0.026199736580855663,
+      "need": 0.19516458333333334,
+      "give": 0.142735
+    },
+    {
+      "shock_level": 1.3044916590857294,
+      "willingness": 0.02478668209529273,
+      "need": 0.19399208333333334,
+      "give": 0.13635
+    },
+    {
+      "shock_level": 1.306833627442481,
+      "willingness": 0.024886235813202828,
+      "need": 0.19418333333333335,
+      "give": 0.1368225
+    },
+    {
+      "shock_level": 1.3065393662104778,
+      "willingness": 0.024881004301087493,
+      "need": 0.19415041666666666,
+      "give": 0.136805
+    },
+    {
+      "shock_level": 1.3065632388175021,
+      "willingness": 0.02487814294108487,
+      "need": 0.194155625,
+      "give": 0.1367875
+    },
+    {
+      "shock_level": 1.30657972665472,
+      "willingness": 0.02487988632459263,
+      "need": 0.19415604166666667,
+      "give": 0.1368
+    },
+    {
+      "shock_level": 1.306565459147005,
+      "willingness": 0.02487858802624355,
+      "need": 0.19415541666666666,
+      "give": 0.1367875
+    },
+    {
+      "shock_level": 1.30658372577883,
+      "willingness": 0.02488031920977406,
+      "need": 0.19415541666666666,
+      "give": 0.1368025
+    }
+  ]
+}
