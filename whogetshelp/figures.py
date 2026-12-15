@@ -22,7 +22,7 @@ GREY = "#555555"
 BLUE, ORANGE, GREEN, PURPLE = "#0072B2", "#D55E00", "#009E73", "#7B3294"
 MIX_COLORS = {"random": "#999999", "national": "black", "low_ec": ORANGE}
 MIX_LABELS = {"random": r"Random mixing ($\theta=0$)", "national": r"National pattern ($\theta=1$)",
-              "low_ec": "Low-EC county"}
+              "low_ec": "Low-EC county scenario"}
 STRATEGY_LABELS = {
     "random_ties": "Random ties", "extreme_ties": "Ties between deciles 1 and 10",
     "poor_ties": "Ties within decile 1", "rich_ties": "Ties within decile 10",
@@ -31,12 +31,12 @@ STRATEGY_LABELS = {
 STRATEGY_COLORS = dict(zip(ALL_STRATEGIES, ["#999999", "black", GREEN, BLUE, ORANGE]))
 STRATEGY_MARKERS = dict(zip(ALL_STRATEGIES, ["o", "s", "^", "v", "D"]))
 FACTOR_LABELS = {
-    "theta": r"segregation $\theta$", "need_target": "SHED share in need", "shock_gradient": "problem gradient",
+    "theta": r"segregation $\theta$", "need_target": "SHED share in need", "shock_gradient": "expense frequency gradient",
     "capacity_level": "\\$400 level", "capacity_gradient": "\\$400 gradient", "give_target": "SCF lending share",
-    "attachment_m": "mean number of friends", "degree_ratio": "friends, top vs bottom decile",
+    "attachment_m": "mean number of friends", "degree_ratio": "friends, decile 10 vs. 1",
     "lend_cooldown": "lender pause",
 }
-OUTPUT_LABELS = {"need_p10": "Months a year in need, 10th pct.", "gain_poor": "Added by segregation, 10th pct.",
+OUTPUT_LABELS = {"need_p10": "Months per year in need, 10th pct.", "gain_poor": "Added by segregation, 10th pct.",
                  "cost_rich": "Cost of mixing, 90th pct.", "total_added": "Added by segregation, all",
                  "friend_share": "Share paid by friends"}
 PAIRS_DISPLAY = (tuple(sorted((p for p in PAIRS if p[1] == "theta"), key=lambda p: FACTOR_ORDER.index(p[0])))
@@ -116,7 +116,8 @@ def fig_data(out_dir: Path) -> None:
     for own, col in ((10, ORANGE), (50, GREY), (90, BLUE)):
         ax.plot(thetas, [mixing.mean_friend_percentile(t, own) for t in thetas], color=col,
                 label=f"{own}th percentile")
-    for t, lab, y in ((0, "random", 97), (1, "national", 89), (theta_low_ec(), "low-EC", 97)):
+    for t, lab, y in ((0, "random mixing", 97), (1, "national pattern", 87),
+                      (theta_low_ec(), "low-EC county scenario", 97)):
         ax.axvline(t, color=GREY, lw=0.6, ls=":")
         ax.text(t + 0.1, y, lab, fontsize=6.5, color=GREY, va="top")
     ax.set_ylim(0, 100)
@@ -148,7 +149,7 @@ def fig_check(mode: str, out_dir: Path) -> None:
     ax.plot(q, MONTHS * shed_curve("need", q), color=ORANGE, label="SHED 2024: behind on bills $\\times$ 12")
     ax.scatter(shed["percentile"], MONTHS * shed["need"], s=8, marker="s", color=ORANGE)
     ax.set_xlabel("Income percentile")
-    ax.set_ylabel("Months a year in need")
+    ax.set_ylabel("Months per year in need")
     ax.set_ylim(0, None)
     ax.legend(frameon=False, fontsize=6.5, loc="upper right")
     ax.set_title("(a) Who is behind on bills")
@@ -181,9 +182,9 @@ def fig_income(mode: str, out_dir: Path) -> None:
     cur = A.load("e1_sweep", mode, "curve")
     cur = cur.assign(paid=cur["loans"] + cur["self_pays"])
     scen = _scenarios()
-    panels = (("need_months", "months", "Months a year in need", "(a) Time in need"),
-              ("loans", "asking_months", "Chance per month of a friend's loan", "(b) Access to friends' money"),
-              ("loans", "paid", "Share of problems paid by a friend", "(c) Role of friends"))
+    panels = (("need_months", "months", "Months per year in need", "(a) Time in need"),
+              ("loans", "asking_months", "Monthly probability of a loan", "(b) Access to friends' money"),
+              ("loans", "paid", "Share of expenses covered by friends", "(c) Role of friends"))
     fig, axes = plt.subplots(2, 2, figsize=(7.2, 5.2))
     need = {}
     for ax, (num, den, ylab, title) in zip(axes.flat, panels):
@@ -207,10 +208,10 @@ def fig_income(mode: str, out_dir: Path) -> None:
     for mix in ("national", "low_ec"):
         d = need["random"] - need[mix]
         ax.plot(d.index, d * MONTHS, color=MIX_COLORS[mix],
-                label="from the national pattern" if mix == "national" else "from the low-EC county")
+                label="from the national pattern" if mix == "national" else "from the low-EC county scenario")
     ax.axhline(0, color="black", lw=0.5)
     ax.set_xlabel("Income percentile")
-    ax.set_ylabel("Change in months a year in need")
+    ax.set_ylabel("Change in months per year in need")
     ax.set_title("(d) Effect of random mixing")
     ax.legend(frameon=False, fontsize=7)
     fig.tight_layout(h_pad=1.5, w_pad=1.5)
@@ -226,7 +227,7 @@ def fig_sweep(mode: str, out_dir: Path) -> None:
     ax = axes[0]
     for g, col, lab, mk in groups:
         _band(ax, s["theta"], s[f"need_{g}"], s[f"need_{g}_ci"], col, lab, marker=mk, k=MONTHS)
-    ax.set_ylabel("Months a year in need")
+    ax.set_ylabel("Months per year in need")
     ax.set_ylim(0, None)
     ax.legend(frameon=False, fontsize=6, loc="center right", bbox_to_anchor=(1.0, 0.68))
     ax.set_title("(a) Time in need")
@@ -234,7 +235,7 @@ def fig_sweep(mode: str, out_dir: Path) -> None:
     for g, col, lab, mk in groups:
         _band(ax, s["theta"], s[f"friend_share_{g}"], s[f"friend_share_{g}_ci"], col, lab, marker=mk)
     _pct(ax)
-    ax.set_ylabel("Share of problems paid by a friend")
+    ax.set_ylabel("Expenses covered by friends (%)")
     ax.set_ylim(0, None)
     ax.set_title("(b) Role of friends")
     for ax in axes:
@@ -250,7 +251,7 @@ def fig_meanfield(mode: str, out_dir: Path) -> None:
     fig, ax = plt.subplots(figsize=(3.4, 2.6))
     _band(ax, s["theta"], s["need_all"], s["need_all_ci"], GREEN, "simulation", marker="s", k=MONTHS)
     ax.plot(s["theta"], MONTHS * s["mf_need_all"], color=GREEN, ls="--", lw=0.9, label="mean field")
-    ax.set_ylabel("Months a year in need,\nwhole population")
+    ax.set_ylabel("Months per year in need,\nwhole population")
     ax.legend(frameon=False, fontsize=6.5)
     ax.axvline(1.0, color=GREY, ls=":", lw=0.8)
     ax.set_xlabel(r"Segregation strength $\theta$")
@@ -290,7 +291,7 @@ def fig_families(mode: str, out_dir: Path) -> None:
     axes[2].set_xlabel("Capacity ratio, 10th / 90th pct.")
     axes[1].invert_xaxis()
     axes[2].invert_xaxis()
-    axes[0].set_ylabel("Months a year in need,\n10th percentile")
+    axes[0].set_ylabel("Months per year in need,\n10th percentile")
     axes[0].legend(frameon=False, fontsize=6.5)
     axes[0].set_title("(a) Overall homophily")
     axes[1].set_title("(b) Cross-median ties")
@@ -322,14 +323,14 @@ def fig_county(mode: str, out_dir: Path) -> None:
     ax.set_xticklabels([d.replace(" ", "\n") for d in divisions.index], fontsize=7.5)
     ax.set_xlim(-0.6, n + 0.65)
     ax.set_ylim(4.6, 5.64)
-    ax.set_ylabel("Months a year in need,\n10th percentile (model)")
+    ax.set_ylabel("Months per year in need,\n10th percentile (model)")
     fig.tight_layout()
     _save(fig, "fig_county", out_dir)
 
 
 def fig_interventions(mode: str, out_dir: Path) -> None:
     eff = A.intervention_effects(A.load("e3_interventions", mode))
-    panels = [("d_need_d1", "First decile (poorest 10%)"), ("d_need_d10", "Tenth decile (richest 10%)"),
+    panels = [("d_need_d1", "First income decile"), ("d_need_d10", "Tenth income decile"),
               ("d_need_all", "Everyone")]
     fig, axes = plt.subplots(2, 3, figsize=(7.4, 5.0), sharex=True)
     for r, mix in enumerate(["national", "low_ec"]):
@@ -347,7 +348,7 @@ def fig_interventions(mode: str, out_dir: Path) -> None:
                 ax.set_title(lab, fontsize=8)
             else:
                 ax.set_xlabel("Budget (share of existing ties)")
-        axes[r, 0].set_ylabel(f"{MIX_LABELS[mix]}\n(months a year)")
+        axes[r, 0].set_ylabel(f"{MIX_LABELS[mix]}\n(months per year)")
     fig.tight_layout(h_pad=1.2)
     handles, labels = axes[0, 0].get_legend_handles_labels()
     fig.legend(handles, labels, loc="upper center", ncol=3, frameon=False, bbox_to_anchor=(0.5, 0.0), fontsize=7)
@@ -359,9 +360,9 @@ ROBUSTNESS_GROUPS = (
     ("Network structure", {"Erdos-Renyi (no hubs)": "No hubs (Erdős–Rényi)",
                            "Holme-Kim (clustered)": "Clustering (Holme–Kim)",
                            "Mean degree 20": "20 friends on average", "N = 4000": "4,000 people"}),
-    ("Number of friends", {"Richer people have more friends": "Richer people have more friends"}),
-    ("Lending behaviour", {"Ask 3 friends": "Ask only 3 friends", "Lenders pause 1 month": "Lenders pause 1 month",
-                           "Simultaneous requests": "Simultaneous requests"}),
+    ("Number of friends", {"Richer people have more friends": "More friends at higher incomes"}),
+    ("Lending behavior", {"Ask 3 friends": "Ask only 3 friends", "Lenders pause 1 month": "Lenders pause 1 month",
+                          "Simultaneous requests": "Simultaneous requests"}),
 )
 
 
@@ -390,7 +391,7 @@ def fig_robustness(mode: str, out_dir: Path) -> None:
             ax.errorbar(sub[col] * MONTHS, y + offset, xerr=sub[f"{col}_ci"] * MONTHS, fmt="o", ms=3.5, capsize=0,
                         lw=1, color=MIX_COLORS[mix], label=MIX_LABELS[mix], zorder=3)
             ax.axvline(sub.loc["Baseline", col] * MONTHS, color=MIX_COLORS[mix], lw=0.7, ls=":", zorder=2)
-        ax.set_xlabel("Months a year, 10th percentile")
+        ax.set_xlabel("Months per year, 10th percentile")
     axes[0].set_title("(a) Time in need", loc="left")
     axes[1].set_title("(b) Time added by segregation", loc="left")
     axes[1].set_xlim(left=0)
@@ -427,7 +428,7 @@ def fig_oat(mode: str, out_dir: Path, col: str = "need_p10") -> None:
     handles, labels = axes.flat[1].get_legend_handles_labels()
     fig.legend(handles, labels, loc="upper center", ncol=3, frameon=False, bbox_to_anchor=(0.5, 0.0))
     fig.tight_layout(h_pad=0.8, w_pad=0.4, rect=(0.03, 0, 1, 1))
-    fig.supylabel(OUTPUT_LABELS[col] + (" (months a year)" if col == "gain_poor" else ""), fontsize=8, x=0.005)
+    fig.supylabel(OUTPUT_LABELS[col] + (" (months per year)" if col == "gain_poor" else ""), fontsize=8, x=0.005)
     _save(fig, f"fig_oat_{col}", out_dir)
 
 
@@ -452,7 +453,7 @@ def fig_pairs(mode: str, out_dir: Path, col: str = "gain_poor") -> None:
     for ax in list(axes.flat)[n:]:
         ax.axis("off")
     fig.tight_layout()
-    fig.colorbar(im, ax=axes, shrink=0.7, label=OUTPUT_LABELS[col] + " (months a year)")
+    fig.colorbar(im, ax=axes, shrink=0.7, label=OUTPUT_LABELS[col] + " (months per year)")
     _save(fig, f"fig_pairs_{col}", out_dir)
 
 
@@ -466,7 +467,12 @@ def fig_morris(mode: str, out_dir: Path) -> None:
         lim = max(sub["mu_star"].max(), sub["sigma"].max()) * 1.25
         top = sub.head(3).sort_values("sigma", ascending=False)
         for dy, (_, r) in zip((7, 0, -7), top.iterrows()):
-            ax.annotate(FACTOR_LABELS[r["factor"]], (r["mu_star"], r["sigma"]), fontsize=6.5,
+            label = FACTOR_LABELS[r["factor"]].replace("frequency gradient", "frequency\ngradient")
+            if out == "gain_poor" and r["factor"] == "theta":
+                dy = 12
+            if out == "total_added":
+                dy = {"shock_gradient": 12, "capacity_gradient": -5, "theta": -16}.get(r["factor"], dy)
+            ax.annotate(label, (r["mu_star"], r["sigma"]), fontsize=6.5,
                         xytext=(5, dy), textcoords="offset points", va="center")
         ax.plot([0, lim], [0, lim], color=GREY, lw=0.5, ls=":")
         ax.set_xlim(0, lim)
@@ -513,7 +519,7 @@ def fig_sobol(mode: str, out_dir: Path) -> None:
     bx.axvline(1.0, color=GREY, lw=0.7, ls="--")
     bx.set_xticks(range(1, 7))
     bx.set_xlabel("Segregation $\\theta$ (1 = national)")
-    bx.set_ylabel("Months a year added by\nsegregation, 10th percentile", fontsize=8)
+    bx.set_ylabel("Months per year added by\nsegregation, 10th percentile", fontsize=8)
     cb = right.colorbar(sc, ax=bx, pad=0.02)
     cb.set_label("\\$400 gradient (1 = SHED)", fontsize=8)
     cb.ax.tick_params(labelsize=7)
@@ -535,9 +541,9 @@ def fig_conclusion_tests(mode: str, out_dir: Path) -> None:
                         vmin=0, vmax=2)
         ax.axhline(0, color="black", lw=0.5)
         ax.set_title(title, fontsize=7.5)
-        ax.set_xlabel("Problem gradient", fontsize=8)
+        ax.set_xlabel("Expense frequency gradient", fontsize=8)
         ax.tick_params(labelsize=7)
-    axes[0].set_ylabel("Months a year", fontsize=8)
+    axes[0].set_ylabel("Months per year", fontsize=8)
     cb = fig.colorbar(sc, ax=axes, pad=0.01)
     cb.set_label("\\$400 gradient (1 = SHED)", fontsize=8)
     cb.ax.tick_params(labelsize=7)
@@ -559,7 +565,7 @@ def fig_simulation_checks(mode: str, out_dir: Path) -> None:
     ax.axvline(50, color=GREY, lw=0.6, ls=":")
     ax.set_xscale("log")
     ax.set_xlabel("Number of networks")
-    ax.set_ylabel("95% CI half-width of months a year\nin need at the 10th percentile", fontsize=7.5)
+    ax.set_ylabel("95% CI half-width of months per year\nin need at the 10th percentile", fontsize=7.5)
     ax.legend(frameon=False, fontsize=6.5)
     ax.set_title("(a) Number of networks")
     ax = axes[1]
@@ -569,8 +575,9 @@ def fig_simulation_checks(mode: str, out_dir: Path) -> None:
         sub = sub.set_index("mixing").loc[["random", "national", "low_ec"]]
         ax.errorbar(np.arange(3) + (k - 1) * 0.2, sub["need_p10"] * MONTHS, yerr=sub["need_p10_ci"] * MONTHS, fmt="o",
                     ms=3, capsize=2, color=run_colors[k], label=f"{w} + {m} months")
-    ax.set_xticks(np.arange(3), [MIX_LABELS[m].split(" (")[0] for m in ("random", "national", "low_ec")], fontsize=7)
-    ax.set_ylabel("Months a year in need,\n10th percentile", fontsize=7.5)
+    ax.set_xticks(np.arange(3), [MIX_LABELS[m].split(" (")[0].replace(" scenario", "\nscenario")
+                                 for m in ("random", "national", "low_ec")], fontsize=7)
+    ax.set_ylabel("Months per year in need,\n10th percentile", fontsize=7.5)
     ax.legend(frameon=False, fontsize=6.5, title="warm-up + measured", title_fontsize=6.5)
     ax.set_title("(b) Run length")
     fig.tight_layout(w_pad=1.5)
@@ -607,9 +614,9 @@ def fig_calibration_convergence(mode: str, out_dir: Path) -> None:
 
 def fig_bootstrap(mode: str, out_dir: Path) -> None:
     b = A.bootstrap_summary(A.load("e6_bootstrap", mode))
-    panels = (("need_p10_today", "Months a year in need,\n10th percentile, national pattern"),
-              ("gain_today", "Months a year added by segregation,\n10th percentile, national pattern"),
-              ("gain_low_ec", "Months a year added by segregation,\n10th percentile, low-EC county"))
+    panels = (("need_p10_today", "Months per year in need,\n10th percentile, national pattern"),
+              ("gain_today", "Months per year added by segregation,\n10th percentile, national pattern"),
+              ("gain_low_ec", "Months per year added by segregation,\n10th percentile, low-EC county scenario"))
     fig, axes = plt.subplots(1, 3, figsize=(7.4, 2.6))
     for ax, (col, lab) in zip(axes, panels):
         ax.hist(b[col] * MONTHS, bins=25, color=GREY, alpha=0.85)

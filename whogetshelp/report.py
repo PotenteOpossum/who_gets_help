@@ -62,18 +62,19 @@ def _row(s: pd.DataFrame, **match) -> pd.Series:
 
 def factor_label(name: str) -> str:
     return {"theta": "segregation $\\theta$", "need_target": "the SHED share in need",
-            "shock_gradient": "the problem gradient", "capacity_level": "the \\$400 level",
+            "shock_gradient": "the expense frequency gradient", "capacity_level": "the \\$400 level",
             "capacity_gradient": "the \\$400 gradient", "give_target": "the SCF lending share",
             "attachment_m": "the mean number of friends",
-            "degree_ratio": "the ratio of friends between the top and bottom deciles",
+            "degree_ratio": "the ratio of mean degree in the tenth decile to that in the first",
             "lend_cooldown": "the lender pause"}[name]
 
 
 def factor_short(name: str) -> str:
     return {"theta": "Segregation $\\theta$", "need_target": "SHED share in need (target)",
-            "shock_gradient": "Problem gradient", "capacity_level": "\\$400 level (multiplier of SHED curve)",
+            "shock_gradient": "Expense frequency gradient",
+            "capacity_level": "\\$400 level (multiplier of SHED curve)",
             "capacity_gradient": "\\$400 gradient", "give_target": "SCF lending share (target)",
-            "attachment_m": "Mean number of friends", "degree_ratio": "Friends, top vs bottom decile",
+            "attachment_m": "Mean number of friends", "degree_ratio": "Mean number of friends (decile 10 / decile 1)",
             "lend_cooldown": "Lender pause (months)"}[name]
 
 
@@ -164,12 +165,14 @@ def sweep_macros(mode: str) -> dict[str, str]:
             continue
         m[f"MFMonthsPten{tag}"] = months(r["mf_need_p10"])
         d = A.paired(emp[np.isin(emp["theta"].round(6), [0.0, round(theta, 6)])], ["theta"], {"theta": 0.0},
-                     ["need_p10", "need_p90"])
+                     ["need_p10", "need_p90", "need_all"])
         d = d[np.isclose(d["theta"], theta)]
         gain, _ = A.mean_ci(d["d_need_p10"])
         cost, _ = A.mean_ci(-d["d_need_p90"])
+        total, _ = A.mean_ci(d["d_need_all"])
         m[f"GainPoorMonths{tag}"] = months(gain, 2)
         m[f"CostRichDays{tag}"] = days(cost, 1)
+        m[f"TotalAddedDays{tag}"] = days(total, 1)
         m[f"HelpLost{tag}"] = pct(gain / help_random, 0)
 
     national = _row(s, family="empirical", theta=1.0)
@@ -270,6 +273,8 @@ def intervention_macros(mode: str) -> dict[str, str]:
         m[f"Int{tag}NationalDecOneHelpGain"] = pct(-effect(strategy)["d_need_d1"] / help_d1, 0)
     for strategy, tag in (("extreme_ties", "Extreme"), ("extreme_rewire", "Rewire")):
         m[f"Int{tag}NationalDecOneMonthsCompare"] = months(-effect(strategy, BUDGET_COMPARE)["d_need_d1"], 2)
+    m["IntExtremeNationalDecOneMonths"] = months(-effect("extreme_ties")["d_need_d1"], 2)
+    m["IntExtremeNationalDecTenDays"] = days(-effect("extreme_ties")["d_need_d10"], 1)
     m["IntRichNationalDecTenDays"] = days(-effect("rich_ties")["d_need_d10"], 1)
     m["IntRewireNationalDecTenDaysAdded"] = days(effect("extreme_rewire")["d_need_d10"], 1)
     rewired = national[(national["strategy"] == "extreme_rewire") & (national["budget"] == max(BUDGETS))]
@@ -351,9 +356,12 @@ def sensitivity_macros(mode: str) -> dict[str, str]:
     m["ConclPoorHurt"] = pct(tests[0][0][graded].mean(), 0)
     m["ConclPoorHurtAll"] = pct(tests[0][0].mean(), 0)
     m["ConclGainExceedsCost"] = pct(tests[1][0][graded].mean(), 0)
+    m["ConclGainExceedsCostAll"] = pct(tests[1][0].mean(), 0)
     m["ConclTotalHigher"] = pct(tests[2][0][graded].mean(), 0)
+    m["ConclTotalHigherAll"] = pct(tests[2][0].mean(), 0)
     m["ConclExtremeBeatsDecOne"] = pct(tests[3][0].mean(), 0)
     shock = c["problem_gradient"]
+    m["ConclRestrictedN"] = big((graded & (shock >= 0)).sum())
     hold = [ok[graded & (shock >= 0)].mean() for ok, _ in tests]
     fail = [((~ok) & sub & (shock < -0.5)).sum() / ((~ok) & sub).sum() for ok, sub in tests]
     m["ConclHoldNonNeg"] = pct(min(hold), 0)
