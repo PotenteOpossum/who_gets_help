@@ -35,7 +35,7 @@ def simulate(net: Network, params: ModelParams, seed: int) -> dict:
         measure = t > W
         # 1. money
         cash = rng.uniform(seed, t, rng.AVAILABILITY, all_nodes) < cap_p
-        # 2. problems
+        # 2. unexpected expenses
         problem = ~needy & (rng.uniform(seed, t, rng.ONSET, all_nodes) < shock_p)
         # 3. paying oneself
         due = needy | problem

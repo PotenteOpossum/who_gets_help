@@ -77,8 +77,8 @@ class ModelParams:
     mixing_family: str = "empirical"   # "empirical" or "uniform"
     theta: float = 1.0
 
-    # problems and money
-    shock_gradient: float = 0.0        # 0: same problem chance at all incomes
+    # unexpected expenses and cash availability
+    shock_gradient: float = 0.0        # 0: same expense probability at all income levels
     shock_level: float | None = None   # calibrated
     need_target: float | None = None   # None: SHED share behind on bills
     capacity_gradient: float = 1.0     # 1: SHED curve
@@ -102,7 +102,7 @@ class ModelParams:
         return replace(self, **changes)
 
     def shock_of(self, q) -> np.ndarray:
-        """Monthly chance of a $400 problem."""
+        """Monthly probability of an unexpected $400 expense."""
         if self.shock_level is None:
             raise ValueError("shock_level is not calibrated: use calibration.calibrated(params)")
         return profile("need", q, self.shock_gradient, self.shock_level, self.shed_sample, self.shock_coef)

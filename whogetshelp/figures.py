@@ -537,7 +537,7 @@ def fig_conclusion_tests(mode: str, out_dir: Path) -> None:
     )
     fig, axes = plt.subplots(1, 3, figsize=(7.4, 2.7), layout="constrained")
     for ax, (y, title) in zip(axes, panels):
-        sc = ax.scatter(c["problem_gradient"], y, c=c["gradient"], cmap="viridis", s=5, alpha=0.8, lw=0,
+        sc = ax.scatter(c["expense_frequency_gradient"], y, c=c["gradient"], cmap="viridis", s=5, alpha=0.8, lw=0,
                         vmin=0, vmax=2)
         ax.axhline(0, color="black", lw=0.5)
         ax.set_title(title, fontsize=7.5)

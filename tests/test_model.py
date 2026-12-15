@@ -117,7 +117,7 @@ class SimulationTests(unittest.TestCase):
         c = out["per_person"]
         self.assertEqual(c["loans"].sum(), c["lent"].sum())
         self.assertEqual(out["flow"].sum(), c["loans"].sum())
-        # a loan or own payment resolves at most one problem per person and month
+        # each person covers at most one expense per month, with a loan or their own money
         self.assertTrue(np.all(c["loans"] + c["self_pays"] <= c["problems"] + out["rounds"]))
 
     def test_no_loans_without_willingness(self):

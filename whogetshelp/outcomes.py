@@ -31,9 +31,9 @@ def person_counts(net: Network, out: dict, params) -> dict[str, np.ndarray]:
 # measure: (numerator, denominator)
 RATIOS = {
     "need": ("need_months", "months"),            # share of months in need
-    "duration": ("need_months", "spells"),        # months in need per problem not paid at once
+    "duration": ("need_months", "spells"),        # months in need per expense not covered immediately
     "loan_chance": ("loans", "asking_months"),    # chance of a loan per month spent asking
-    "friend_share": ("loans", "paid"),            # share of problems paid by a friend
+    "friend_share": ("loans", "paid"),            # share of expenses covered by friends
     "lends": ("lent_years", "years"),             # share lending at least once in a year
     "exposure": ("exposure", "ones"),             # friends' capacity
 }

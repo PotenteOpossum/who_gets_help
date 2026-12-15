@@ -348,24 +348,24 @@ def sensitivity_macros(mode: str) -> dict[str, str]:
     # random combinations of the inputs: share of combinations in which each conclusion holds
     c = A.conclusion_frame(A.load("e5e_conclusions", mode))
     graded = c["gradient"] > A.GRADED_CUT
-    every = pd.Series(True, index=c.index)
-    tests = ((c["gain"] > 0, graded), (c["gain"] > c["cost"], graded), (c["total"] > 0, graded),
-             (c["ties_d1"] > 0, every))
+    tests = (c["gain"] > 0, c["gain"] > c["cost"], c["total"] > 0, c["ties_d1"] > 0)
     m["ConclN"], m["ConclGraded"] = big(len(c)), big(graded.sum())
     m["ConclNets"] = str(A.meta("e5e_conclusions", mode)["n_networks"])
-    m["ConclPoorHurt"] = pct(tests[0][0][graded].mean(), 0)
-    m["ConclPoorHurtAll"] = pct(tests[0][0].mean(), 0)
-    m["ConclGainExceedsCost"] = pct(tests[1][0][graded].mean(), 0)
-    m["ConclGainExceedsCostAll"] = pct(tests[1][0].mean(), 0)
-    m["ConclTotalHigher"] = pct(tests[2][0][graded].mean(), 0)
-    m["ConclTotalHigherAll"] = pct(tests[2][0].mean(), 0)
-    m["ConclExtremeBeatsDecOne"] = pct(tests[3][0].mean(), 0)
-    shock = c["problem_gradient"]
-    m["ConclRestrictedN"] = big((graded & (shock >= 0)).sum())
-    hold = [ok[graded & (shock >= 0)].mean() for ok, _ in tests]
-    fail = [((~ok) & sub & (shock < -0.5)).sum() / ((~ok) & sub).sum() for ok, sub in tests]
-    m["ConclHoldNonNeg"] = pct(min(hold), 0)
-    m["ConclFailNegMin"], m["ConclFailNegMax"] = pct(min(fail), 0), pct(max(fail), 0)
+    m["ConclPoorHurt"] = pct(tests[0][graded].mean(), 0)
+    m["ConclPoorHurtAll"] = pct(tests[0].mean(), 0)
+    m["ConclGainExceedsCost"] = pct(tests[1][graded].mean(), 0)
+    m["ConclGainExceedsCostAll"] = pct(tests[1].mean(), 0)
+    m["ConclTotalHigher"] = pct(tests[2][graded].mean(), 0)
+    m["ConclTotalHigherAll"] = pct(tests[2].mean(), 0)
+    m["ConclExtremeBeatsDecOne"] = pct(tests[3].mean(), 0)
+    shock = c["expense_frequency_gradient"]
+    # Use all combinations for each test. In Appendix C, condition only on that test failing.
+    restricted = graded & (shock >= 0)
+    m["ConclRestrictedN"] = big(restricted.sum())
+    m["ConclHoldNonNeg"] = pct(pd.concat(tests, axis=1).all(axis=1)[restricted].mean(), 0)
+    fail = [(shock[~ok] < -0.5).mean() for ok in tests if (~ok).any()]
+    m["ConclFailNegMin"] = pct(min(fail), 0) if fail else "N/A"
+    m["ConclFailNegMax"] = pct(max(fail), 0) if fail else "N/A"
     m["ConclGradedCut"] = num(A.GRADED_CUT)
     m["ConclThetaMin"], m["ConclThetaMax"] = (f"{v:g}" for v in CONCL_THETA_RANGE)
     m["ConclBudget"] = pct(CONCL_BUDGET, 0)

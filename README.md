@@ -3,8 +3,8 @@
 Code and results for the paper "Who Will Lend You \$400? Network Segregation and Unequal
 Access to Informal Financial Help".
 
-The model is an agent-based simulation of people who face \$400 problems and ask their
-friends for a loan when they cannot pay. Friendships are segregated by income following the
+In this agent-based model, people who cannot cover an unexpected \$400 expense ask
+their friends for a loan. Friendships are segregated by income following the
 friendship matrix of Chetty et al. (2022). The chance of having \$400 by income comes from
 the Survey of Household Economics and Decisionmaking (SHED 2024), and the model is
 calibrated to the share of people behind on bills (SHED) and the share of families who gave
@@ -57,7 +57,7 @@ with `python make_figures.py --quick --out output/quick`). A full or quick run o
 |---|---|
 | `calibration` | E0: calibration of the baseline, continued for eight iterations |
 | `sweep` | E1: levels of segregation |
-| `mechanisms` | E2: differences in money and in problems |
+| `mechanisms` | E2: differences in cash availability and the frequency of unexpected expenses |
 | `interventions` | E3: network interventions |
 | `robustness` | E4: other versions of the model |
 | `oat`, `pairs`, `morris`, `sobol`, `conclusions` | E5a-e: sensitivity analysis |
@@ -74,7 +74,7 @@ with `python make_figures.py --quick --out output/quick`). A full or quick run o
 | `whogetshelp/model.py` | the simulation |
 | `whogetshelp/rng.py` | counter-based random numbers |
 | `whogetshelp/meanfield.py` | mean-field approximation |
-| `whogetshelp/calibration.py` | calibration of the problem level and the willingness to lend |
+| `whogetshelp/calibration.py` | calibration of the probability of an unexpected expense and the willingness to lend |
 | `whogetshelp/interventions.py` | network interventions |
 | `whogetshelp/outcomes.py` | outcomes by income |
 | `whogetshelp/experiments.py` | experiments E0-E6 |

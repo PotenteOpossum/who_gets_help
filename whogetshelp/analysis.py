@@ -5,7 +5,7 @@ need_p10      share of months in need at the 10th percentile
 gain_poor     need added by segregation at the 10th percentile
 cost_rich     need that random mixing adds at the 90th percentile
 total_added   need added by segregation in the whole population
-friend_share  share of problems paid by a friend
+friend_share  share of expenses covered by friends
 """
 
 from __future__ import annotations
@@ -262,7 +262,7 @@ def conclusion_frame(frame: pd.DataFrame, scale: float = 1.0) -> pd.DataFrame:
     w = w.unstack("condition") * scale
     info = frame.drop_duplicates("sample").set_index("sample").reindex(w.index)
     return pd.DataFrame({
-        "gradient": info["x_capacity_gradient"], "problem_gradient": info["x_shock_gradient"],
+        "gradient": info["x_capacity_gradient"], "expense_frequency_gradient": info["x_shock_gradient"],
         "theta": info["theta_sample"],
         "gain": w[("need_p10", "segregated")] - w[("need_p10", "random")],
         "cost": w[("need_p90", "random")] - w[("need_p90", "segregated")],

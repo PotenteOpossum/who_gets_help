@@ -183,7 +183,7 @@ def exp_sweep(n_networks: int, out_dir: Path, n_jobs=None) -> pd.DataFrame:
                                           uniform_thetas=UNIFORM_THETAS), out_dir)
 
 
-# E2: differences in money and in problems
+# E2: differences in cash availability and the frequency of unexpected expenses
 
 def exp_mechanisms(n_networks: int, out_dir: Path, n_jobs=None) -> pd.DataFrame:
     tasks = []

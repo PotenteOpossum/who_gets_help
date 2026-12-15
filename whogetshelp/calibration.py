@@ -1,4 +1,4 @@
-"""Calibration of the problem level s and the willingness to lend alpha.
+"""Calibration of the probability of an unexpected expense s and the willingness to lend alpha.
 
 At theta = 1, the share of people in need must equal the SHED share behind on
 bills and the share lending in a year the SCF share who gave. The two values are
@@ -26,7 +26,7 @@ MAIN_CAL_SEEDS = tuple(range(900_000, 900_040))  # baseline and model versions
 CAL_SIM_OFFSET = 20_000_000
 CACHE = RESULTS_DIR / "calibration_cache.json"
 BOUNDS = (1e-4, 0.999)       # willingness
-LEVEL_BOUNDS = (1e-3, 20.0)  # problem level
+LEVEL_BOUNDS = (1e-3, 20.0)  # expense frequency multiplier
 
 
 def _simulated(nets: list[Network], seeds, p: ModelParams) -> tuple[float, float]:
